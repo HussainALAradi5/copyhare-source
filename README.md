@@ -1,6 +1,6 @@
 # CopyHare
 
-Fast copy and paste for Windows, made for folders with many small files: to and from Android devices, USB sticks, and drives. CopyHare is **only for Windows** (64-bit).
+Faster copy and paste for Windows, made for folders with many small files.
 
 **[Download CopyHare](https://github.com/HussainALAradi5/copyhare/releases/latest)** · [What it does, with pictures](https://github.com/HussainALAradi5/copyhare)
 
