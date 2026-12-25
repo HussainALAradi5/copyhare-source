@@ -1,45 +1,84 @@
-# CopyHare
+<div align="center">
 
-Faster copy and paste for Windows, made for folders with many small files.
+<img src="ui/src/assets/emblem.svg" alt="" width="96">
 
-**[Download CopyHare](https://github.com/HussainALAradi5/copyhare/releases/latest)** · [What it does, with pictures](https://github.com/HussainALAradi5/copyhare)
+# CopyHare: source code
 
-## What is interesting in here
+CopyHare is a Windows program that takes over copy and paste.<br>
+It copies big folders faster, shows you what is happening, and goes on by itself when a cable was pulled out.
 
-- **One stream instead of one file at a time.** Windows sends files to an Android device one by one. CopyHare packs them into a few continuous tar streams over ADB: 183,018 files (50.5 GB) took 25.5 minutes over USB 2.0, measured on one device.
-- **Takes over Ctrl+V and right-click Paste in Explorer**, and hides the Windows copy window, without administrator rights.
-- **Survives a pulled cable and a killed process.** The tests kill the program in the middle of copies and moves and check that nothing is lost. A move deletes an original only after its copy was checked.
-- **Rules apart from the window.** Everything that decides something is in a Rust crate without Tauri, with its own tests.
+**[Download the program](https://github.com/HussainALAradi5/copyhare/releases/latest)** · [How it works](#how-it-works) · [Built with](#built-with) · [Layout](#layout) · [Run it](#run-it) · [Help](#help)
+
+</div>
+
+## About
+
+This is the code, for reading. To use CopyHare, go to the [download page](https://github.com/HussainALAradi5/copyhare); it also explains every feature.
+
+## Pictures
+
+**The copy window.** It takes the place of the Windows copy window.
+
+![The small copy window during a copy](https://raw.githubusercontent.com/HussainALAradi5/copyhare/main/pictures/copySmall-light.png)
+
+**Several copies at once.** Each copy has its own line, here in the dark look.
+
+![The copy window with two copies](https://raw.githubusercontent.com/HussainALAradi5/copyhare/main/pictures/copyLanes-dark.png)
+
+## How it works
+
+| Part | What is interesting |
+| --- | --- |
+| **Many files together** | Windows sends files to an Android device one after the other. CopyHare packs them into a few continuous tar streams over ADB |
+| **Copy and paste in Explorer** | Takes over Ctrl+V and right-click Paste and hides the Windows copy window, without administrator rights |
+| **Nothing gets lost** | Tests kill the program in the middle of copies and moves and check every file. A move deletes the original only after its copy was checked |
+| **Rules apart from the window** | Everything that decides something is in its own Rust crate, without Tauri and with its own tests |
 
 ## Built with
 
-Rust, Tauri 2, the Windows API, SQLite, and ADB; React 19, TypeScript, Vite, Tailwind 4, and Motion for the interface. Tests: `cargo test`, Vitest, Testing Library, and axe-core.
+| For | Tools |
+| --- | --- |
+| **Core** | Rust, the Windows API, SQLite, ADB |
+| **App and installer** | Tauri 2 |
+| **Interface** | React 19, TypeScript, Vite, Tailwind CSS 4, Motion |
+| **Tests** | `cargo test`, Vitest, Testing Library, axe-core |
 
 ## Layout
 
-```text
-core/          crate copyhare-core: every rule, no Tauri
-src-tauri/     crate copyhare: thin commands, windows, tray, installer
-ui/            the interface
-tools/         release and icon scripts
-CODEMAP.md     what is where
-```
+| Folder or file | What is in it |
+| --- | --- |
+| [`core/`](core) | Every rule, in the crate `copyhare-core` |
+| [`src-tauri/`](src-tauri) | The program: commands, windows, tray, installer |
+| [`ui/`](ui) | The interface |
+| [`tools/`](tools) | Scripts for releases and icons |
+| [`CODEMAP.md`](CODEMAP.md) | What is where, in detail |
 
 Comments that name `copyhare-docs` point to the specification, which is not public.
 
-## Run
+## Run it
 
-Needs Windows, Rust, Node.js, and the Microsoft C++ build tools.
+You need Windows, Rust, Node.js, and the Microsoft C++ build tools.
+
+Get the packages first:
 
 ```text
 npm install
 npm --prefix ui install
-npm run dev                  the app with live reload
-npm run build                release build and installer
-cargo test --workspace       tests of the core
-npm --prefix ui test         tests of the interface
 ```
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the program and reloads it after each change |
+| `npm run build` | Makes the program and its installer |
+| `cargo test --workspace` | Tests the core |
+| `npm --prefix ui test` | Tests the interface |
+
+## Help
+
+Something does not work, or you have an idea? [Write it on the download page](https://github.com/HussainALAradi5/copyhare/issues).
 
 ## Terms
 
-Copyright (c) 2026 Hussain ALAradi. You may read the code. The program is free to use under its [terms](src-tauri/resources/terms.txt).
+Copyright (c) 2026 Hussain ALAradi. You may read the code. It is not under a free license. The program is free to use under its [terms](src-tauri/resources/terms.txt).
+
+Android is a trademark of Google LLC, Windows is a trademark of the Microsoft group of companies. CopyHare is not connected with them.
