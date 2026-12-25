@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "CopyHare",
+  "identifier": "app.copyhare.desktop",
+  "build": {
+    "frontendDist": "../ui/dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "npm --prefix ui run dev",
+    "beforeBuildCommand": "npm --prefix ui run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "CopyHare",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 720,
+        "minHeight": 600,
+        "center": true,
+        "decorations": false,
+        "visible": false,
+        "backgroundColor": "#0A0A0D"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "CopyHare",
+    "resources": {
+      "resources/terms.txt": "terms.txt",
+      "resources/third-party-notices.txt": "third-party-notices.txt"
+    },
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico", "icons/icon.png"],
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "allowDowngrades": false,
+      "nsis": {
+        "installerHooks": "./windows/hooks.nsh",
+        "languages": ["English"],
+        "customLanguageFiles": { "English": "./windows/English.nsh" }
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": ["https://github.com/HussainALAradi5/copyhare/releases/latest/download/latest.json"],
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEY0NzI5RjcwRjlENjJCMjEKUldRaEs5YjVjSjl5OURidVJ5SHp2RUVuTmlsYVg5S0hiUCs2cDVHemk4WkVkNk95MW1NNmV6NWcK",
+      "requireSignedVersion": true,
+      "windows": { "installMode": "passive" }
+    }
+  }
+}

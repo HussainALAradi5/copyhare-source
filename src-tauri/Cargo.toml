@@ -1,0 +1,22 @@
+[package]
+name = "copyhare"
+description = "CopyHare's Tauri shell: thin commands over copyhare-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+default-run = "copyhare"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+copyhare-core = { path = "../core" }
+tauri = { version = "2", features = ["tray-icon"] }
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tauri-plugin-dialog = "2.9.0"
+tauri-plugin-opener = "2.7.3"
+tauri-plugin-single-instance = "2"
+uuid = { version = "1.29.3", features = ["serde"] }
+tauri-plugin-updater = "2"

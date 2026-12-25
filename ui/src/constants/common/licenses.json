@@ -1,0 +1,162 @@
+[
+  {
+    "name": "@fontsource-variable/inter",
+    "version": "5.3.2",
+    "license": "OFL-1.1"
+  },
+  {
+    "name": "@radix-ui/react-alert-dialog",
+    "version": "1.2.6",
+    "license": "MIT"
+  },
+  {
+    "name": "@tauri-apps/api",
+    "version": "2.13.0",
+    "license": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "@tauri-apps/plugin-dialog",
+    "version": "2.9.0",
+    "license": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "@tauri-apps/plugin-opener",
+    "version": "2.7.3",
+    "license": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "chrono",
+    "version": "0.4.46",
+    "license": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "clsx",
+    "version": "2.1.1",
+    "license": "MIT"
+  },
+  {
+    "name": "dirs",
+    "version": "6.0.0",
+    "license": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "lucide-react",
+    "version": "1.94.0",
+    "license": "ISC"
+  },
+  {
+    "name": "motion",
+    "version": "15.0.3",
+    "license": "MIT"
+  },
+  {
+    "name": "react",
+    "version": "19.3.1",
+    "license": "MIT"
+  },
+  {
+    "name": "react-dom",
+    "version": "19.3.1",
+    "license": "MIT"
+  },
+  {
+    "name": "react-router",
+    "version": "8.5.5",
+    "license": "MIT"
+  },
+  {
+    "name": "rusqlite",
+    "version": "0.44.0",
+    "license": "MIT"
+  },
+  {
+    "name": "serde",
+    "version": "1.0.230",
+    "license": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "serde_json",
+    "version": "1.0.157",
+    "license": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "sha2",
+    "version": "0.10.9",
+    "license": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "sonner",
+    "version": "2.0.8",
+    "license": "MIT"
+  },
+  {
+    "name": "tauri",
+    "version": "2.13.1",
+    "license": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "tauri-plugin-dialog",
+    "version": "2.9.0",
+    "license": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "tauri-plugin-opener",
+    "version": "2.7.3",
+    "license": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "tauri-plugin-single-instance",
+    "version": "2.5.5",
+    "license": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "tauri-plugin-updater",
+    "version": "2.14.1",
+    "license": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "tracing",
+    "version": "0.1.45",
+    "license": "MIT"
+  },
+  {
+    "name": "tracing-appender",
+    "version": "0.2.6",
+    "license": "MIT"
+  },
+  {
+    "name": "tracing-subscriber",
+    "version": "0.3.24",
+    "license": "MIT"
+  },
+  {
+    "name": "ureq",
+    "version": "3.6.0",
+    "license": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "uuid",
+    "version": "1.29.3",
+    "license": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "windows",
+    "version": "0.62.2",
+    "license": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "windows-sys",
+    "version": "0.101.0",
+    "license": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "zip",
+    "version": "9.10.0",
+    "license": "MIT"
+  },
+  {
+    "name": "zustand",
+    "version": "5.1.0",
+    "license": "MIT"
+  }
+]

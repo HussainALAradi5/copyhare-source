@@ -1,0 +1,16 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "copy-window",
+  "description": "The copy window: listening to events, moving, minimizing, and closing the window, its text size, and progress on its taskbar button. Nothing else; every action goes through CopyHare's own commands.",
+  "windows": [
+    "copy"
+  ],
+  "permissions": [
+    "core:event:default",
+    "core:webview:allow-set-webview-zoom",
+    "core:window:allow-close",
+    "core:window:allow-minimize",
+    "core:window:allow-set-progress-bar",
+    "core:window:allow-start-dragging"
+  ]
+}

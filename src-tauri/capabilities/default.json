@@ -1,0 +1,26 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The main window: core defaults, the window controls its custom title bar needs, the text size, the open-file dialog (to choose adb.exe), the save-file dialog (to save a report), and opening Google's USB driver page in the browser. No file system, shell, or HTTP access for the web view; every file action goes through CopyHare's own commands.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "core:webview:allow-set-webview-zoom",
+    "core:window:allow-minimize",
+    "core:window:allow-toggle-maximize",
+    "core:window:allow-close",
+    "core:window:allow-start-dragging",
+    "dialog:allow-open",
+    "dialog:allow-save",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        {
+          "url": "https://developer.android.com/studio/run/win-usb"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "copyhare-app",
+  "private": true,
+  "description": "Runs the Tauri CLI from the repository root; the web UI's own package is in ui/.",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "release": "node tools/release.mjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  }
+}

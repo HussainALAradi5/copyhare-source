@@ -1,0 +1,22 @@
+# CopyHare: a plain Rust core (every rule, tested fast, no Tauri) and the thin Tauri shell.
+[workspace]
+members = ["core", "src-tauri"]
+resolver = "3"
+
+[workspace.package]
+version = "1.0.1"
+edition = "2024"
+license = "UNLICENSED"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+
+# Small, fast installers: one codegen unit, link-time optimization, size-optimized, symbols stripped.
+# Panics unwind, so a mistake in one copy ends that copy and not CopyHare (utilities/common/guard.rs).
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

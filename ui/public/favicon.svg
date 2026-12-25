@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t"><title id="t">CopyHare emblem: an original page and its coloured copy</title><defs>
+    <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9E85"/><stop offset="0.3" stop-color="#F86B50"/><stop offset="0.6" stop-color="#EF5A43"/><stop offset="0.8" stop-color="#FF8467"/><stop offset="1" stop-color="#D4412A"/></linearGradient>
+    <linearGradient id="lane" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="80" y2="0"><stop offset="0" stop-color="#2F5BEA" stop-opacity="0"/><stop offset="1" stop-color="#F2A91D"/></linearGradient>
+  </defs><g id="emblem">
+    <rect id="original" x="40" y="30" width="118" height="150" rx="22" pathLength="1" fill="none" stroke="#2F5BEA" stroke-width="8"/>
+    <g id="lanes" stroke="url(#lane)" stroke-linecap="round"><line x1="12" y1="204" x2="78" y2="204" stroke-width="8"/><line x1="26" y1="224" x2="78" y2="224" stroke-width="6"/></g>
+    <g id="copy">
+      <rect x="98" y="80" width="122" height="154" rx="22" fill="url(#foil)"/>
+      <g id="text" stroke="#1D1B2E" stroke-opacity=".6" stroke-width="9" stroke-linecap="round"><line x1="124" y1="124" x2="194" y2="124" pathLength="1"/><line x1="124" y1="152" x2="194" y2="152" pathLength="1"/><line x1="124" y1="180" x2="166" y2="180" pathLength="1"/></g>
+      <rect x="98" y="80" width="122" height="154" rx="22" fill="none" stroke="#FF9E85" stroke-opacity=".6" stroke-width="2"/>
+    </g>
+  </g></svg>

@@ -1,0 +1,18 @@
+CopyHare: terms of use
+
+Copyright (c) 2026 Hussain ALAradi. All rights reserved.
+
+1. You may install and use CopyHare for free, at home and at work, on as many PCs as you like.
+2. You may pass on the unchanged installer for free, together with these terms.
+3. You may not sell CopyHare, publish changed versions of it, or offer it under another name.
+4. CopyHare is given to you as it is, without any warranty. Keep a backup of files you cannot replace.
+   As far as the law allows, the author is not liable for lost data or other damage from using it.
+5. CopyHare sends nothing about you or your files to anybody. It uses the internet for two things only:
+   to download Google's platform tools (ADB) when you ask for it, under Google's own terms
+   (https://developer.android.com/studio/terms), and to look for a new version of itself, which you can
+   switch off in Settings.
+6. CopyHare contains free software by other people. Its licenses are in third-party-notices.txt and come
+   before these terms for those parts.
+
+Android is a trademark of Google LLC, Windows is a trademark of the Microsoft group of companies. CopyHare
+is not connected with either of them.

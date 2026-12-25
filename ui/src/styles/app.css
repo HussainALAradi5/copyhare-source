@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Tailwind names map to the generated tokens; components use these, never raw colors. */
+@theme inline {
+  --color-ground: var(--hd-ground);
+  --color-surface: var(--hd-surface);
+  --color-raised: var(--hd-surface-raised);
+  --color-glass: var(--hd-surface-glass);
+  --color-line: var(--hd-line);
+  --color-text: var(--hd-text);
+  --color-muted: var(--hd-text-muted);
+  --color-brand: var(--hd-brand);
+  --color-brand-fill: var(--hd-brand-fill);
+  --color-on-brand: var(--hd-on-brand);
+  --color-copy-red: var(--hd-copy-red);
+  --color-copy-blue: var(--hd-copy-blue);
+  --color-copy-teal: var(--hd-copy-teal);
+  --color-teal-text: var(--hd-teal-text);
+  --color-copy-yellow: var(--hd-copy-yellow);
+  --color-copy-purple: var(--hd-copy-purple);
+  --color-copy-green: var(--hd-copy-green);
+  --color-accent: var(--hd-accent);
+  --color-success: var(--hd-success);
+  --color-warning: var(--hd-warning);
+  --color-error: var(--hd-error);
+  --color-focus: var(--hd-focus);
+  --font-sans: var(--hd-font-ui);
+  --font-display: var(--hd-font-display);
+  --radius-sm: var(--hd-radius-sm);
+  --radius-md: var(--hd-radius-md);
+  --radius-lg: var(--hd-radius-lg);
+  --shadow-card: var(--hd-shadow-card);
+  --shadow-glow: var(--hd-shadow-glow);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: var(--hd-desk);
+    color: var(--hd-text);
+    font: 400 var(--hd-text-body) / 1.5 var(--hd-font-ui);
+    font-feature-settings: "tnum" 1;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+  input,
+  textarea,
+  [data-selectable] {
+    user-select: text;
+  }
+  /* The focus ring is never removed (accessibility base). */
+  :focus-visible {
+    outline: 2px solid var(--hd-focus);
+    outline-offset: 3px;
+    border-radius: var(--hd-radius-sm);
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--hd-copy-blue) 28%, transparent);
+  }
+}
+
+@layer components {
+  /* A sheet of paper: the base surface for cards, panels, bars, and toasts. */
+  .sheet {
+    background: var(--hd-surface);
+    border: 1px solid var(--hd-line);
+    box-shadow: var(--hd-shadow-card);
+  }
+  /* The signature: a carbon copy in the element's colour, offset behind it (a hard shadow, so it always stays
+     behind and follows the radius). It takes --hd-copy-tint from itself or a parent; tomato when unset. */
+  .carbon {
+    --hd-copy-offset: 6px;
+    box-shadow:
+      var(--hd-copy-offset) var(--hd-copy-offset) 0 var(--hd-copy-tint, var(--hd-copy-red)),
+      var(--hd-shadow-card);
+    transition: box-shadow var(--hd-duration-fast) var(--hd-ease-standard);
+  }
+  .carbon:hover {
+    --hd-copy-offset: 8px;
+  }
+  .carbon:active {
+    --hd-copy-offset: 3px;
+  }
+  .brand-bg {
+    background: var(--hd-brand-fill);
+    color: var(--hd-on-brand);
+  }
+  .brand-text {
+    color: var(--hd-brand);
+  }
+  /* One of a few choices side by side (choices.tsx). */
+  .hd-choice:has(:focus-visible) {
+    outline: 2px solid var(--hd-focus);
+    outline-offset: 3px;
+  }
+  .carbon-stripe {
+    background: var(--hd-carbon);
+  }
+  .font-display {
+    letter-spacing: var(--hd-tracking-display);
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: var(--hd-tracking-caps-label);
+    text-transform: uppercase;
+    color: var(--hd-text-muted);
+  }
+  .shimmer {
+    background: linear-gradient(90deg, var(--hd-surface) 0%, var(--hd-surface-raised) 50%, var(--hd-surface) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+  .theme-transition,
+  .theme-transition * {
+    transition:
+      background-color var(--hd-duration-theme) var(--hd-ease-standard),
+      color var(--hd-duration-theme) var(--hd-ease-standard),
+      border-color var(--hd-duration-theme) var(--hd-ease-standard),
+      fill var(--hd-duration-theme),
+      stroke var(--hd-duration-theme) !important;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Reduced motion keeps every change, without movement. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Reduced transparency: solid surfaces, no blur. */
+/* Windows high contrast: system colors, plain text, visible borders. */
+@media (forced-colors: active) {
+  .sheet {
+    border: 1px solid CanvasText;
+  }
+  .carbon {
+    box-shadow: none;
+  }
+  .brand-text {
+    color: CanvasText;
+  }
+  .brand-bg,
+  .carbon-stripe {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+  }
+  /* What is chosen, on, or done, where only a colour said so. */
+  .hd-choice:has(:checked),
+  [aria-pressed="true"],
+  [role="radio"][aria-checked="true"],
+  [data-switch="on"] {
+    forced-color-adjust: none;
+    border: 1px solid Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+  [data-switch] > span {
+    background: ButtonText;
+  }
+  [role="progressbar"],
+  .cw-bar {
+    border: 1px solid CanvasText;
+  }
+  .cw-fill {
+    forced-color-adjust: none;
+  }
+  canvas[data-background] {
+    display: none;
+  }
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}
